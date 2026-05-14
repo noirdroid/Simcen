@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    bootstrap="tests/bootstrap.php"
+    cacheResult="false"
+    colors="true"
+    processIsolation="false"
+    stopOnFailure="false"
+>
+    <php>
+        <ini name="memory_limit" value="-1"/>
+        <ini name="apc.enable_cli" value="1"/>
+    </php>
+
+    <testsuites>
+        <testsuite name="App Test Suite">
+            <directory>tests/TestCase</directory>
+        </testsuite>
+    </testsuites>
+
+    <extensions>
+        <extension class="Cake\TestSuite\Fixture\PHPUnitExtension"/>
+    </extensions>
+
+    <coverage>
+        <include>
+            <directory suffix=".php">src</directory>
+            <directory suffix=".php">plugins</directory>
+        </include>
+    </coverage>
+</phpunit>
